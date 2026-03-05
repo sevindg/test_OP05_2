@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тест №2 — Внутренний контроль</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff7a18,#af002d 70%);
+}
+
+.card{
+width:720px;
+max-width:90%;
+background:white;
+border-radius:16px;
+padding:35px;
+box-shadow:0 20px 40px rgba(0,0,0,0.25);
+text-align:center;
+animation:fade 0.5s;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+h1{margin-bottom:5px}
+
+.subtitle{
+color:#555;
+margin-bottom:25px;
+}
+
+.progress{
+height:8px;
+background:#eee;
+border-radius:10px;
+margin-bottom:25px;
+overflow:hidden;
+}
+
+.progress-bar{
+height:100%;
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+width:0%;
+transition:0.3s;
+}
+
+.question{
+font-size:18px;
+margin-bottom:20px;
+}
+
+.answers button{
+width:100%;
+border:none;
+padding:14px;
+margin:8px 0;
+border-radius:10px;
+font-size:15px;
+background:#f0f2f7;
+cursor:pointer;
+transition:0.25s;
+}
+
+.answers button:hover{
+background:#dfe6ff;
+transform:scale(1.02);
+}
+
+.correct{
+background:#2ecc71 !important;
+color:white;
+}
+
+.wrong{
+background:#e74c3c !important;
+color:white;
+}
+
+.next{
+margin-top:15px;
+padding:12px 30px;
+border:none;
+border-radius:10px;
+background:#667eea;
+color:white;
+font-size:16px;
+cursor:pointer;
+display:none;
+}
+
+.result{
+font-size:22px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Тестирование №2</h1>
+<div class="subtitle">Методики, формы и этапы организации внутреннего контроля</div>
+
+<div class="progress">
+<div class="progress-bar" id="bar"></div>
+</div>
+
+<div id="quiz">
+<div class="question" id="question"></div>
+<div class="answers" id="answers"></div>
+<button class="next" id="next">Следующий вопрос</button>
+</div>
+
+<div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+const quiz=[
+
+{
+q:"К какой форме контроля относится проверка первичных документов до совершения операции?",
+a:[
+"Последующий контроль",
+"Предварительный контроль",
+"Внезапный контроль",
+"Итоговый контроль"
+],
+correct:1
+},
+
+{
+q:"Метод «разграничения полномочий» направлен на:",
+a:[
+"Увеличение штата сотрудников",
+"Снижение риска ошибок и злоупотреблений",
+"Передачу всей ответственности одному человеку",
+"Сокращение времени обработки документов"
+],
+correct:1
+},
+
+{
+q:"Процедура «санкционирования» означает:",
+a:[
+"Применение дисциплинарных взысканий",
+"Получение разрешения на совершение операции",
+"Отказ от работы с поставщиками",
+"Начисление штрафов"
+],
+correct:1
+},
+
+{
+q:"Какой метод подтверждает достоверность остатков материальных ценностей?",
+a:[
+"Сверка телефонных переговоров",
+"Инвентаризация",
+"Анализ цен конкурентов",
+"Просмотр новостей"
+],
+correct:1
+},
+
+{
+q:"Первый этап организации системы внутреннего контроля:",
+a:[
+"Проведение итогового аудита",
+"Идентификация и оценка рисков",
+"Увольнение сотрудников",
+"Закупка ПО"
+],
+correct:1
+},
+
+{
+q:"Сверка данных (reconciliation) означает:",
+a:[
+"Сопоставление информации из разных источников",
+"Исправление ошибок корректором",
+"Чтение инструкций",
+"Уничтожение документов"
+],
+correct:0
+},
+
+{
+q:"График документооборота относится к:",
+a:[
+"Оценке рисков",
+"Контрольным процедурам",
+"Мониторингу",
+"Информационной системе"
+],
+correct:1
+},
+
+{
+q:"Кто несет первичную ответственность за систему ВК?",
+a:[
+"Сторож офиса",
+"Руководитель экономического субъекта",
+"Налоговый инспектор",
+"Системный администратор"
+],
+correct:1
+},
+
+{
+q:"Последующий контроль осуществляется:",
+a:[
+"В момент подписания договора",
+"После совершения хозяйственных операций",
+"За год до открытия фирмы",
+"Только при судебных спорах"
+],
+correct:1
+},
+
+{
+q:"Принцип непрерывности означает:",
+a:[
+"Контроль только раз в год",
+"Постоянное проведение процедур контроля",
+"Работу бухгалтера без выходных",
+"Неизменность системы контроля"
+],
+correct:1
+},
+
+{
+q:"Проверка регистров бухгалтерского учета включает:",
+a:[
+"Проверку реквизитов и правильности переноса данных",
+"Измерение веса бумаги",
+"Проверку симпатий бухгалтера",
+"Контроль только итоговой суммы"
+],
+correct:0
+},
+
+{
+q:"Минфин РФ №ПЗ-11/2013 относит к методам контроля:",
+a:[
+"Проверку физического состояния объектов",
+"Увеличение рекламного бюджета",
+"Сокращение отпусков",
+"Выбор дорогого аудитора"
+],
+correct:0
+}
+
+]
+
+let current=0
+let score=0
+
+const question=document.getElementById("question")
+const answers=document.getElementById("answers")
+const next=document.getElementById("next")
+const result=document.getElementById("result")
+const bar=document.getElementById("bar")
+
+function load(){
+
+next.style.display="none"
+answers.innerHTML=""
+
+let q=quiz[current]
+
+question.innerText=(current+1)+". "+q.q
+
+bar.style.width=((current)/quiz.length)*100+"%"
+
+q.a.forEach((text,i)=>{
+
+let btn=document.createElement("button")
+btn.innerText=text
+
+btn.onclick=()=>check(btn,i)
+
+answers.appendChild(btn)
+
+})
+
+}
+
+function check(btn,i){
+
+let correct=quiz[current].correct
+
+Array.from(answers.children).forEach((b,index)=>{
+
+b.disabled=true
+
+if(index===correct) b.classList.add("correct")
+
+})
+
+if(i!==correct) btn.classList.add("wrong")
+else score++
+
+next.style.display="inline-block"
+
+}
+
+next.onclick=()=>{
+
+current++
+
+if(current<quiz.length) load()
+else finish()
+
+}
+
+function finish(){
+
+bar.style.width="100%"
+document.getElementById("quiz").style.display="none"
+
+let grade=""
+
+if(score>=11) grade="Отлично (5)"
+else if(score>=9) grade="Хорошо (4)"
+else if(score>=7) grade="Удовлетворительно (3)"
+else grade="Неудовлетворительно (2)"
+
+result.innerHTML=`Ваш результат: <b>${score} / 12</b><br><br>Оценка: <b>${grade}</b>`
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>
